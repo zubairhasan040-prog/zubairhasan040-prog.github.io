@@ -232,7 +232,8 @@
 
     // Photo (optional field). Falls back to the built-in cut-out.
     var photo = asset(site.photo);
-    if (photo && !/zubair-(cut|v4)\.(webp|png)$/.test(photo)) {
+    var customPhoto = !!(photo && !/zubair-(cut|v4)\.(webp|png)$/.test(photo));
+    if (customPhoto) {
       $$('img[data-photo]').forEach(function (img) {
         var pic = img.parentNode;
         $$('source', pic).forEach(function (s) { s.parentNode.removeChild(s); });
@@ -241,6 +242,7 @@
         if (frame && !/\.(png|webp)$/i.test(photo)) frame.classList.add('is-card'); // a non-transparent photo is shown as a card
       });
     }
+    setupHeroVideo(customPhoto);
 
     var status = $('.status');
     if (status) {
@@ -921,7 +923,7 @@
     gsap.set('[data-hero-fade]', { y: 30, opacity: 0 });
     gsap.set('[data-hero-photo]', { opacity: 0 });
     gsap.set('.portrait__arch', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 28px 28px)' });
-    gsap.set('.portrait__img', { yPercent: 18, opacity: 0, scale: 1.06 });
+    gsap.set('.portrait__media', { yPercent: 18, opacity: 0, scale: 1.06 });
     gsap.set(['.badge', '.badge__core', '.rec', '.portrait__vt'], { opacity: 0, scale: 0.6 });
   }
   function playIntro() {
@@ -932,7 +934,7 @@
       .to('[data-hero-fade]', { y: 0, opacity: 1, duration: 1.1, stagger: 0.08 }, 0.25)
       .to('[data-hero-photo]', { opacity: 1, duration: 0.01 }, 0.1)
       .to('.portrait__arch', { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 28px 28px)', duration: 1.4, ease: 'expo.inOut' }, 0.1)
-      .to('.portrait__img', { yPercent: 0, opacity: 1, scale: 1, duration: 1.5 }, 0.55)
+      .to('.portrait__media', { yPercent: 0, opacity: 1, scale: 1, duration: 1.5 }, 0.55)
       .to(['.portrait__vt', '.rec', '.badge', '.badge__core'], { opacity: 1, scale: 1, duration: 1, stagger: 0.08, ease: 'back.out(1.6)' }, 0.9);
     return tl;
   }
@@ -1065,7 +1067,47 @@
     });
   }
 
+  /* ---------------- hero portrait video (VP9 + alpha; still for Safari / reduced motion) ---------------- */
+  function wantsHeroVideo() {
+    if (reduceMotion) return false;
+    if (mq('(prefers-reduced-motion: reduce)')) return false;
+    var ua = navigator.userAgent || '';
+    var isiOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isiOS) return false;
+    var isSafari = /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|EdgiOS|OPR|Android/i.test(ua);
+    if (isSafari) return false;
+    var probe = document.createElement('video');
+    return !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
+  }
+  var heroPhotoIsCustom = false;
+  function setupHeroVideo(forceOff) {
+    if (typeof forceOff === 'boolean') heroPhotoIsCustom = forceOff;
+    var vid = $('.portrait__vid');
+    var portrait = vid && vid.closest('.portrait');
+    if (!vid || !portrait) return;
+    var on = !heroPhotoIsCustom && wantsHeroVideo();
+    portrait.classList.toggle('is-live', on);
+    if (on) {
+      var play = function () { var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+      if (vid.readyState >= 2) play();
+      else vid.addEventListener('canplay', play, { once: true });
+    } else {
+      vid.removeAttribute('autoplay');
+      try { vid.pause(); } catch (e) {}
+    }
+  }
+  if (window.matchMedia) {
+    try {
+      var motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var onMotion = function () { setupHeroVideo(); };
+      if (motionMq.addEventListener) motionMq.addEventListener('change', onMotion);
+      else if (motionMq.addListener) motionMq.addListener(onMotion);
+    } catch (e) { /* ignore */ }
+  }
+  setupHeroVideo();
+
   /* ---------------- boot ---------------- */
+
   ampify();
   startHeroGL();
   var photoReady = new Promise(function (res) {
