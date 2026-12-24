@@ -14,6 +14,19 @@
       "hidden": false
     },
     {
+      "title": "Hyper-Realistic AI UGC Ad",
+      "video": "/videos/hifa-realism-ugc-ad.mp4",
+      "thumbnail": "/uploads/hifa-realism-ugc-ad.jpg",
+      "category": "AI UGC",
+      "client": "Hifa Beauty",
+      "year": "",
+      "description": "An AI-crafted UGC ad for Hifa Beauty, focused on achieving the look and feel of authentic smartphone footage. Natural window lighting, consistent character identity, realistic hand-to-product interactions, detailed textures and believable close-up focus make the creator-led sequence feel naturally filmed.",
+      "tags": [],
+      "format": "vertical",
+      "featured": true,
+      "hidden": false
+    },
+    {
       "title": "AI Storytelling UGC Ad",
       "video": "/videos/ai-storytelling-ugc-ad.mp4",
       "thumbnail": "/uploads/ai-storytelling-ugc-ad.jpg",
@@ -138,19 +151,6 @@
       "client": "",
       "year": "",
       "description": "",
-      "tags": [],
-      "format": "vertical",
-      "featured": true,
-      "hidden": false
-    },
-    {
-      "title": "Hyper-Realistic AI UGC Ad",
-      "video": "/videos/hifa-realism-ugc-ad.mp4",
-      "thumbnail": "/uploads/hifa-realism-ugc-ad.jpg",
-      "category": "AI UGC",
-      "client": "Hifa Beauty",
-      "year": "",
-      "description": "An AI-crafted UGC ad for Hifa Beauty, focused on achieving the look and feel of authentic smartphone footage. Natural window lighting, consistent character identity, realistic hand-to-product interactions, detailed textures and believable close-up focus make the creator-led sequence feel naturally filmed.",
       "tags": [],
       "format": "vertical",
       "featured": true,
