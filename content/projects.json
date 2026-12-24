@@ -40,6 +40,19 @@
       "hidden": false
     },
     {
+      "title": "Burger Commercial",
+      "video": "/videos/burger-commercial.mp4",
+      "thumbnail": "/uploads/burger-commercial.png",
+      "category": "Food Commercial",
+      "client": "Buffalo Burger",
+      "year": "",
+      "description": "A playful burger commercial featuring expressive reactions, a crowd at the window and a close-up product reveal.",
+      "tags": [],
+      "format": "vertical",
+      "featured": true,
+      "hidden": false
+    },
+    {
       "title": "Film Production Showcase",
       "video": "/videos/film-production-showcase.mp4",
       "thumbnail": "/uploads/film-production-showcase.jpg",
